@@ -1,6 +1,6 @@
 # freeCodeCamp — Data Analysis with Python (certification record)
 
-The record for the freeCodeCamp **Data Analysis with Python** certification: the five required projects, each in its own repository with its notebook, its run output and its tests, plus what the certification actually requires.
+The record for the freeCodeCamp **Data Analysis with Python** certification: the five required projects, each in its own repository with its code, its run output and its tests (four of the five also ship a notebook; the sea-level predictor is a plain module), plus what the certification actually requires.
 
 ## The five projects
 
