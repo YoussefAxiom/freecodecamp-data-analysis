@@ -13,7 +13,6 @@ jobs:
       - uses: actions/checkout@v4
       - name: Every project link must resolve
         run: |
-          set -e
           python3 - <<'PY'
           import re, urllib.request, pathlib
           text = pathlib.Path("README.md").read_text(encoding="utf-8")
@@ -24,3 +23,20 @@ jobs:
                   assert response.status == 200, (url, response.status)
               print("ok", url)
           PY
+
+  analysis:
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Tests
+        run: python3 -m unittest analysis/test_analysis.py -v
+      - name: Run the analysis
+        working-directory: analysis
+        run: python3 pageviews.py
