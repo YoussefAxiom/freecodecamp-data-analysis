@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every project link must resolve
+        run: |
+          set -e
+          python3 - <<'PY'
+          import re, urllib.request, pathlib
+          text = pathlib.Path("README.md").read_text(encoding="utf-8")
+          urls = sorted(set(re.findall(r"https://github\.com/YoussefAxiom/[A-Za-z0-9._-]+", text)))
+          assert len(urls) >= 5, urls
+          for url in urls:
+              with urllib.request.urlopen(url, timeout=20) as response:
+                  assert response.status == 200, (url, response.status)
+              print("ok", url)
+          PY
