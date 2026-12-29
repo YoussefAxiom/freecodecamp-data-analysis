@@ -49,3 +49,44 @@ That each pandas operation has a shape you can check: a group-by returns one row
 | ٥ | متنبئ منسوب البحر | [الريبو](https://github.com/YoussefAxiom/sea-level-predictor) |
 
 **اللي الشهادة بتطلبه:** freeCodeCamp بتصدر الشهادة من صفحة الحساب بعد رفع المشاريع الخمسة هناك ونجاح اختباراتهم. الرفع ده إجراء على حساب freeCodeCamp نفسه، مش حاجة ريبو يقدر يعملها، والسجل ده مابيدّعيش إنه حصل.
+
+## The analysis project
+
+`analysis/pageviews.py` is a complete small analysis on real data: 1,304 days of forum page views, cleaned to 1,238 by dropping the top and bottom 2.5%, described, plotted twice, and closed with two conclusions.
+
+```bash
+pip install -r requirements.txt
+cd analysis && python3 pageviews.py        # prints the numbers, writes trend.png and distribution.png
+python3 -m unittest analysis/test_analysis.py -v   # 6 tests
+```
+
+Real output:
+
+```
+read 1304 days, 1238 survive the percentile filter
+  days       1238
+  mean       63060.15
+  median     57197.5
+  std        31674.63
+  min        18060
+  max        177588
+  first_day  2016-05-19
+  last_day   2019-12-03
+wrote trend.png and distribution.png
+
+conclusions:
+  - The series is right-skewed: mean 63060 against median 57198, so a typical day is below
+    the average and a handful of big days pull it up.
+  - Growth is real but uneven: the last twelve months average 107034 views a day against
+    29814 in the first twelve, +259%.
+```
+
+![Monthly average](analysis/trend.png)
+
+![Distribution](analysis/distribution.png)
+
+Both plots were inspected by eye: the monthly line rises from about 20,000 to about 150,000 views a day, and the histogram is a single right-skewed hump with no second peak.
+
+## Interview question: `groupby().agg()` or `pivot_table()`?
+
+They compute the same aggregations; they differ in the shape you want back. `groupby("month")["views"].mean()` gives a Series indexed by month, which is what you plot. `pivot_table(index="month", columns="year", values="views", aggfunc="mean")` gives a table with a row per month and a column per year, which is what you compare or hand to a heat map. Here the monthly trend uses the first shape and the year-by-month comparison would use the second; the mistake is to reshape with `pivot_table` and then flatten it again just to draw a line.
