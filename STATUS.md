@@ -13,5 +13,5 @@
 | --- | --- | --- |
 | Uploaded | done | this record plus five project repositories |
 | Explained | done | the README says what each project does and what the certification requires |
-| Practiced | done | all five projects run and are tested in their own repositories |
-| Mastered | **not claimed** | would need the certificate issued and a sixth analysis done without the project scaffolding |
+| Practiced | **not recorded** | the rule is that this level needs Youssef to have solved an exercise himself; nothing stored here is evidence of that |
+| Mastered | **not recorded** | needs evidence beyond the level above, and the cell stays empty without it |
